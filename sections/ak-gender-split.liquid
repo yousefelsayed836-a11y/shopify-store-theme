@@ -32,37 +32,73 @@
   <div id="ak-inline-catalog" class="ak-inline-catalog page-width">
     <ul
       id="ak-inline-grid"
-      class="grid product-grid contains-card contains-card--product grid--3-col-desktop grid--2-col-tablet-down"
+      class="ak-inline-grid contains-card contains-card--product"
       role="list"
     >
       {%- assign skip_card_product_styles = false -%}
-      {%- for product in collections.all.products limit: 24 -%}
-        {%- liquid
-          assign gender_group = 'men'
-          if product.tags contains 'Women' or product.handle contains 'women'
-            assign gender_group = 'women'
-          endif
-        -%}
-        <li
-          class="grid__item ak-inline-item"
-          data-ak-gender="{{ gender_group }}"
-          {% if gender_group != 'men' %}style="display: none;"{% endif %}
-        >
-          {% render 'card-product',
-            card_product: product,
-            media_aspect_ratio: 'portrait',
-            image_shape: 'default',
-            lazy_load: true,
-            show_secondary_image: true,
-            show_vendor: false,
-            show_rating: false,
-            skip_styles: skip_card_product_styles,
-            section_id: section.id,
-            quick_add: 'standard',
-            product_view_context: 'collection'
-          %}
-        </li>
-        {%- assign skip_card_product_styles = true -%}
+
+      {%- comment -%} Pass 1: Original Tracksuits first {%- endcomment -%}
+      {%- for product in collections.all.products limit: 50 -%}
+        {%- if product.type == 'Tracksuit' -%}
+          {%- liquid
+            assign gender_group = 'men'
+            if product.tags contains 'Women' or product.handle contains 'women'
+              assign gender_group = 'women'
+            endif
+          -%}
+          <li
+            class="ak-inline-item"
+            data-ak-gender="{{ gender_group }}"
+            {% if gender_group != 'men' %}style="display: none;"{% endif %}
+          >
+            {% render 'card-product',
+              card_product: product,
+              media_aspect_ratio: 'portrait',
+              image_shape: 'default',
+              lazy_load: true,
+              show_secondary_image: true,
+              show_vendor: false,
+              show_rating: false,
+              skip_styles: skip_card_product_styles,
+              section_id: section.id,
+              quick_add: 'standard',
+              product_view_context: 'collection'
+            %}
+          </li>
+          {%- assign skip_card_product_styles = true -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- comment -%} Pass 2: New Sweatshirts & Hoodies after {%- endcomment -%}
+      {%- for product in collections.all.products limit: 50 -%}
+        {%- if product.type != 'Tracksuit' -%}
+          {%- liquid
+            assign gender_group = 'men'
+            if product.tags contains 'Women' or product.handle contains 'women'
+              assign gender_group = 'women'
+            endif
+          -%}
+          <li
+            class="ak-inline-item"
+            data-ak-gender="{{ gender_group }}"
+            {% if gender_group != 'men' %}style="display: none;"{% endif %}
+          >
+            {% render 'card-product',
+              card_product: product,
+              media_aspect_ratio: 'portrait',
+              image_shape: 'default',
+              lazy_load: true,
+              show_secondary_image: true,
+              show_vendor: false,
+              show_rating: false,
+              skip_styles: skip_card_product_styles,
+              section_id: section.id,
+              quick_add: 'standard',
+              product_view_context: 'collection'
+            %}
+          </li>
+          {%- assign skip_card_product_styles = true -%}
+        {%- endif -%}
       {%- endfor -%}
     </ul>
   </div>
