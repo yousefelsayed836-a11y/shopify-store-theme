@@ -1,0 +1,88 @@
+{%- if request.page_type == 'index' and request.design_mode == false -%}
+  <div id="ak-entry-gate" class="ak-entry-gate" aria-label="AK Studio Entry">
+    <img
+      src="{{ 'ak-hero-desktop.jpg' | asset_url }}"
+      alt="AK Studio"
+      class="ak-entry-gate__bg ak-entry-gate__bg--desktop"
+      loading="eager"
+    >
+    <img
+      src="{{ 'ak-hero-mobile.jpg' | asset_url }}"
+      alt="AK Studio"
+      class="ak-entry-gate__bg ak-entry-gate__bg--mobile"
+      loading="eager"
+    >
+    <div class="ak-entry-gate__atmosphere"></div>
+
+    <div class="ak-entry-gate__content">
+      <div class="ak-logo-3d-stage" id="ak-logo-3d-stage">
+        <div class="ak-logo-3d" id="ak-logo-3d">
+          <img src="{{ 'ak-logo.png' | asset_url }}" alt="" class="ak-logo-3d__layer ak-logo-3d__layer--back-3" aria-hidden="true">
+          <img src="{{ 'ak-logo.png' | asset_url }}" alt="" class="ak-logo-3d__layer ak-logo-3d__layer--back-2" aria-hidden="true">
+          <img src="{{ 'ak-logo.png' | asset_url }}" alt="" class="ak-logo-3d__layer ak-logo-3d__layer--back-1" aria-hidden="true">
+          <img src="{{ 'ak-logo.png' | asset_url }}" alt="AK" class="ak-logo-3d__layer ak-logo-3d__layer--front">
+          <span class="ak-logo-3d__glint" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <p class="ak-entry-gate__sub">Streetwear Studio</p>
+
+      <button type="button" id="ak-enter-btn" class="ak-water-btn ak-water-btn--crystal ak-entry-gate__enter">
+        ENTER
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var gate = document.getElementById('ak-entry-gate');
+      var enterBtn = document.getElementById('ak-enter-btn');
+      var logo3d = document.getElementById('ak-logo-3d');
+      var stage = document.getElementById('ak-logo-3d-stage');
+
+      if (gate) {
+        if (window.sessionStorage.getItem('ak_entered') === '1' && window.location.search.indexOf('splash=1') === -1) {
+          gate.remove();
+        } else {
+          document.documentElement.style.overflow = 'hidden';
+          enterBtn.addEventListener('click', function () {
+            window.sessionStorage.setItem('ak_entered', '1');
+            gate.classList.add('is-hidden');
+            document.documentElement.style.overflow = '';
+            setTimeout(function () {
+              gate.remove();
+            }, 800);
+          });
+
+          if (stage && logo3d) {
+            stage.addEventListener('pointermove', function (e) {
+              var rect = stage.getBoundingClientRect();
+              var dx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+              var dy = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+              logo3d.style.animation = 'none';
+              logo3d.style.transform = 'rotateY(' + (dx * 18).toFixed(1) + 'deg) rotateX(' + (-dy * 14).toFixed(1) + 'deg)';
+            });
+            stage.addEventListener('pointerleave', function () {
+              logo3d.style.animation = '';
+              logo3d.style.transform = '';
+            });
+          }
+        }
+      }
+    })();
+  </script>
+{%- endif -%}
+
+<script>
+  (function () {
+    function syncHeaderScroll() {
+      if (window.scrollY > 32) {
+        document.body.classList.add('ak-scrolled');
+      } else {
+        document.body.classList.remove('ak-scrolled');
+      }
+    }
+    syncHeaderScroll();
+    window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+  })();
+</script>
