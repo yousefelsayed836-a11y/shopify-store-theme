@@ -319,7 +319,8 @@
         document.documentElement.classList.add('shopify-design-mode');
       }
     </script>
-      {{ 'ak-theme.css' | asset_url | stylesheet_tag }}
+      <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+    {{ 'ak-theme.css' | asset_url | stylesheet_tag }}
   </head>
 
   <body class="template-{{ template.name }} gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">

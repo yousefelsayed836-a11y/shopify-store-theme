@@ -1,4 +1,4 @@
-{%- if request.page_type == 'index' and request.design_mode == false -%}
+{%- if request.page_type == 'index' -%}
   <div id="ak-entry-gate" class="ak-entry-gate" aria-label="AK Studio Entry">
     <img
       src="{{ 'ak-hero-desktop.jpg' | asset_url }}"
@@ -25,10 +25,8 @@
         </div>
       </div>
 
-      <p class="ak-entry-gate__sub">AK STUDIO // 2026</p>
-
       <button type="button" id="ak-enter-btn" class="ak-water-btn ak-water-btn--crystal ak-entry-gate__enter">
-        ENTER STUDIO
+        ENTER
       </button>
     </div>
   </div>

@@ -3,33 +3,31 @@
     "ak_hero": {
       "type": "ak-hero",
       "settings": {
-        "badge": "NEW SEASON // AK STUDIO",
-        "heading": "THE STUDIO DROP",
-        "button_label": "EXPLORE DROP",
+        "meta_label": "AK STUDIO  //  DROP 01",
+        "heading": "UNIFORM OF NOW",
+        "button_label": "SHOP THE DROP",
         "button_link": "shopify://collections/all"
       }
     },
     "ak_gender_split": {
       "type": "ak-gender-split",
       "settings": {
-        "men_title": "MEN",
-        "men_cta": "SHOP MEN",
+        "men_cta": "MEN",
         "men_link": "shopify://collections/men",
-        "women_title": "WOMEN",
-        "women_cta": "SHOP WOMEN",
+        "women_cta": "WOMEN",
         "women_link": "shopify://collections/women"
       }
     },
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
-        "title": "The Tracksuit Collection",
+        "title": "ALL PIECES",
         "heading_size": "h2",
         "description": "",
         "show_description": false,
         "description_style": "body",
         "collection": "all",
-        "products_to_show": 8,
+        "products_to_show": 12,
         "columns_desktop": 3,
         "color_scheme": "scheme-1",
         "full_width": false,
