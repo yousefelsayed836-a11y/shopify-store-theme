@@ -580,10 +580,26 @@ body.template-index .header-wrapper:has([open]) {
 }
 
 .card-wrapper .card__inner {
+  width: 100% !important;
+  flex-shrink: 0;
   background-color: var(--ak-surface);
   border-radius: 14px;
   overflow: hidden;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 5 !important;
+  --ratio-percent: 125% !important;
+}
+
+.card-wrapper .card__media,
+.card-wrapper .card__media .media {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.card-wrapper .card__media img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
 }
 
 .card-wrapper .card__content {
