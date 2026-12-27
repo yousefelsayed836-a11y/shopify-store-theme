@@ -25,10 +25,10 @@
         </div>
       </div>
 
-      <p class="ak-entry-gate__sub">Streetwear Studio</p>
+      <p class="ak-entry-gate__sub">AK STUDIO // 2026</p>
 
       <button type="button" id="ak-enter-btn" class="ak-water-btn ak-water-btn--crystal ak-entry-gate__enter">
-        ENTER
+        ENTER STUDIO
       </button>
     </div>
   </div>
@@ -40,34 +40,30 @@
       var logo3d = document.getElementById('ak-logo-3d');
       var stage = document.getElementById('ak-logo-3d-stage');
 
-      if (gate) {
-        if (window.sessionStorage.getItem('ak_entered') === '1' && window.location.search.indexOf('splash=1') === -1) {
-          gate.remove();
-        } else {
-          document.documentElement.style.overflow = 'hidden';
-          enterBtn.addEventListener('click', function () {
-            window.sessionStorage.setItem('ak_entered', '1');
-            gate.classList.add('is-hidden');
-            document.documentElement.style.overflow = '';
-            setTimeout(function () {
-              gate.remove();
-            }, 800);
-          });
+      if (!gate || !enterBtn) return;
 
-          if (stage && logo3d) {
-            stage.addEventListener('pointermove', function (e) {
-              var rect = stage.getBoundingClientRect();
-              var dx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
-              var dy = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
-              logo3d.style.animation = 'none';
-              logo3d.style.transform = 'rotateY(' + (dx * 18).toFixed(1) + 'deg) rotateX(' + (-dy * 14).toFixed(1) + 'deg)';
-            });
-            stage.addEventListener('pointerleave', function () {
-              logo3d.style.animation = '';
-              logo3d.style.transform = '';
-            });
-          }
-        }
+      document.documentElement.style.overflow = 'hidden';
+
+      enterBtn.addEventListener('click', function () {
+        gate.classList.add('is-hidden');
+        document.documentElement.style.overflow = '';
+        setTimeout(function () {
+          gate.remove();
+        }, 800);
+      });
+
+      if (stage && logo3d) {
+        stage.addEventListener('pointermove', function (e) {
+          var rect = stage.getBoundingClientRect();
+          var dx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+          var dy = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+          logo3d.style.animation = 'none';
+          logo3d.style.transform = 'rotateY(' + (dx * 18).toFixed(1) + 'deg) rotateX(' + (-dy * 14).toFixed(1) + 'deg)';
+        });
+        stage.addEventListener('pointerleave', function () {
+          logo3d.style.animation = '';
+          logo3d.style.transform = '';
+        });
       }
     })();
   </script>

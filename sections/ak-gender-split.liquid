@@ -1,0 +1,86 @@
+<section id="ak-gender-split-{{ section.id }}" class="ak-gender-split">
+  <div class="ak-gender-split__grid">
+    <a href="{{ section.settings.men_link | default: '/collections/men' }}" class="ak-gender-card">
+      {%- if section.settings.men_image != blank -%}
+        {{ section.settings.men_image | image_url: width: 1400 | image_tag: class: 'ak-gender-card__img', loading: 'lazy' }}
+      {%- else -%}
+        <img src="{{ 'ak-men.jpg' | asset_url }}" alt="{{ section.settings.men_title | escape }}" class="ak-gender-card__img" loading="lazy">
+      {%- endif -%}
+      <div class="ak-gender-card__overlay">
+        <h2 class="ak-gender-card__title">{{ section.settings.men_title }}</h2>
+        <span class="ak-water-btn ak-water-btn--crystal ak-gender-card__btn">{{ section.settings.men_cta }} &#8594;</span>
+      </div>
+    </a>
+
+    <a href="{{ section.settings.women_link | default: '/collections/women' }}" class="ak-gender-card">
+      {%- if section.settings.women_image != blank -%}
+        {{ section.settings.women_image | image_url: width: 1400 | image_tag: class: 'ak-gender-card__img', loading: 'lazy' }}
+      {%- else -%}
+        <img src="{{ 'ak-women.jpg' | asset_url }}" alt="{{ section.settings.women_title | escape }}" class="ak-gender-card__img" loading="lazy">
+      {%- endif -%}
+      <div class="ak-gender-card__overlay">
+        <h2 class="ak-gender-card__title">{{ section.settings.women_title }}</h2>
+        <span class="ak-water-btn ak-water-btn--crystal ak-gender-card__btn">{{ section.settings.women_cta }} &#8594;</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "AK Men & Women Split",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "men_image",
+      "label": "Men image (optional override)"
+    },
+    {
+      "type": "text",
+      "id": "men_title",
+      "label": "Men title",
+      "default": "MEN"
+    },
+    {
+      "type": "text",
+      "id": "men_cta",
+      "label": "Men button",
+      "default": "SHOP MEN"
+    },
+    {
+      "type": "url",
+      "id": "men_link",
+      "label": "Men link"
+    },
+    {
+      "type": "image_picker",
+      "id": "women_image",
+      "label": "Women image (optional override)"
+    },
+    {
+      "type": "text",
+      "id": "women_title",
+      "label": "Women title",
+      "default": "WOMEN"
+    },
+    {
+      "type": "text",
+      "id": "women_cta",
+      "label": "Women button",
+      "default": "SHOP WOMEN"
+    },
+    {
+      "type": "url",
+      "id": "women_link",
+      "label": "Women link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "AK Men & Women Split"
+    }
+  ]
+}
+{% endschema %}
