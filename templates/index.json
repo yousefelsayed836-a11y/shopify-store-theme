@@ -6,50 +6,19 @@
         "meta_label": "AK STUDIO  //  DROP 01",
         "heading": "UNIFORM OF NOW",
         "button_label": "SHOP THE DROP",
-        "button_link": "shopify://collections/all"
+        "button_link": "#ak-inline-catalog"
       }
     },
     "ak_gender_split": {
       "type": "ak-gender-split",
       "settings": {
         "men_cta": "MEN",
-        "men_link": "shopify://collections/men",
-        "women_cta": "WOMEN",
-        "women_link": "shopify://collections/women"
-      }
-    },
-    "featured_collection": {
-      "type": "featured-collection",
-      "settings": {
-        "title": "ALL PIECES",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
-        "products_to_show": 12,
-        "columns_desktop": 3,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": true,
-        "image_ratio": "portrait",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "standard",
-        "columns_mobile": "2",
-        "padding_top": 40,
-        "padding_bottom": 52
+        "women_cta": "WOMEN"
       }
     }
   },
   "order": [
     "ak_hero",
-    "ak_gender_split",
-    "featured_collection"
+    "ak_gender_split"
   ]
 }

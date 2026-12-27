@@ -1,6 +1,12 @@
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+{{ 'quick-add.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+
 <section id="ak-gender-split-{{ section.id }}" class="ak-gender-split">
   <div class="ak-gender-split__grid">
-    <a href="{{ section.settings.men_link | default: '/collections/men' }}" class="ak-gender-card">
+    <button type="button" class="ak-gender-card" data-ak-filter-trigger="men">
       {%- if section.settings.men_image != blank -%}
         {{ section.settings.men_image | image_url: width: 1400 | image_tag: class: 'ak-gender-card__img', loading: 'lazy' }}
       {%- else -%}
@@ -9,9 +15,9 @@
       <div class="ak-gender-card__overlay">
         <span class="ak-water-btn ak-water-btn--crystal ak-gender-card__btn">{{ section.settings.men_cta }}</span>
       </div>
-    </a>
+    </button>
 
-    <a href="{{ section.settings.women_link | default: '/collections/women' }}" class="ak-gender-card">
+    <button type="button" class="ak-gender-card" data-ak-filter-trigger="women">
       {%- if section.settings.women_image != blank -%}
         {{ section.settings.women_image | image_url: width: 1400 | image_tag: class: 'ak-gender-card__img', loading: 'lazy' }}
       {%- else -%}
@@ -20,9 +26,96 @@
       <div class="ak-gender-card__overlay">
         <span class="ak-water-btn ak-water-btn--crystal ak-gender-card__btn">{{ section.settings.women_cta }}</span>
       </div>
-    </a>
+    </button>
+  </div>
+
+  <div id="ak-inline-catalog" class="ak-inline-catalog page-width">
+    <div class="ak-filter-tabs" role="tablist" aria-label="Filter collection">
+      <button type="button" class="ak-water-btn ak-filter-tab is-active" data-ak-filter-tab="all">ALL</button>
+      <button type="button" class="ak-water-btn ak-filter-tab" data-ak-filter-tab="men">{{ section.settings.men_cta }}</button>
+      <button type="button" class="ak-water-btn ak-filter-tab" data-ak-filter-tab="women">{{ section.settings.women_cta }}</button>
+    </div>
+
+    <ul
+      id="ak-inline-grid"
+      class="grid product-grid contains-card contains-card--product grid--3-col-desktop grid--2-col-tablet-down"
+      role="list"
+    >
+      {%- assign skip_card_product_styles = false -%}
+      {%- for product in collections.all.products limit: 24 -%}
+        {%- liquid
+          assign gender_group = 'men'
+          if product.tags contains 'Women' or product.handle contains 'women'
+            assign gender_group = 'women'
+          endif
+        -%}
+        <li
+          class="grid__item ak-inline-item"
+          data-ak-gender="{{ gender_group }}"
+        >
+          {% render 'card-product',
+            card_product: product,
+            media_aspect_ratio: 'portrait',
+            image_shape: 'default',
+            lazy_load: true,
+            show_secondary_image: true,
+            show_vendor: false,
+            show_rating: false,
+            skip_styles: skip_card_product_styles,
+            section_id: section.id,
+            quick_add: 'standard',
+            product_view_context: 'collection'
+          %}
+        </li>
+        {%- assign skip_card_product_styles = true -%}
+      {%- endfor -%}
+    </ul>
   </div>
 </section>
+
+<script>
+  (function () {
+    var root = document.getElementById('ak-gender-split-{{ section.id }}');
+    if (!root) return;
+
+    var items = root.querySelectorAll('.ak-inline-item');
+    var tabs = root.querySelectorAll('[data-ak-filter-tab]');
+    var triggers = root.querySelectorAll('[data-ak-filter-trigger]');
+    var catalog = document.getElementById('ak-inline-catalog');
+
+    function applyFilter(filter, shouldScroll) {
+      items.forEach(function (item) {
+        var g = item.getAttribute('data-ak-gender');
+        if (filter === 'all' || g === filter) {
+          item.style.display = '';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      tabs.forEach(function (tab) {
+        tab.classList.toggle('is-active', tab.getAttribute('data-ak-filter-tab') === filter);
+      });
+
+      if (shouldScroll && catalog) {
+        var y = catalog.getBoundingClientRect().top + window.scrollY - 84;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+
+    triggers.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyFilter(btn.getAttribute('data-ak-filter-trigger'), true);
+      });
+    });
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        applyFilter(tab.getAttribute('data-ak-filter-tab'), false);
+      });
+    });
+  })();
+</script>
 
 {% schema %}
 {
@@ -42,11 +135,6 @@
       "default": "MEN"
     },
     {
-      "type": "url",
-      "id": "men_link",
-      "label": "Men link"
-    },
-    {
       "type": "image_picker",
       "id": "women_image",
       "label": "Women image (optional override)"
@@ -56,11 +144,6 @@
       "id": "women_cta",
       "label": "Women water button",
       "default": "WOMEN"
-    },
-    {
-      "type": "url",
-      "id": "women_link",
-      "label": "Women link"
     }
   ],
   "presets": [

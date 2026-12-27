@@ -39,9 +39,15 @@
 
       if (!gate || !enterBtn) return;
 
+      if (window.sessionStorage.getItem('ak_entered') === '1' && window.location.search.indexOf('splash=1') === -1) {
+        gate.remove();
+        return;
+      }
+
       document.documentElement.style.overflow = 'hidden';
 
       enterBtn.addEventListener('click', function () {
+        window.sessionStorage.setItem('ak_entered', '1');
         gate.classList.add('is-hidden');
         document.documentElement.style.overflow = '';
         setTimeout(function () {
