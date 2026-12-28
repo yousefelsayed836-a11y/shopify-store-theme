@@ -370,8 +370,14 @@ body.template-index .header-wrapper:has([open]) {
   object-fit: cover;
   object-position: center 14%;
   display: block;
-  /* High-contrast B&W 35mm flash film look */
-  filter: grayscale(100%) contrast(1.42) brightness(0.88);
+  /* High-contrast B&W 35mm flash film look + subtle living motion */
+  filter: grayscale(100%) contrast(1.48) brightness(0.90);
+  animation: akHeroBreath 14s ease-in-out infinite alternate;
+}
+
+@keyframes akHeroBreath {
+  0%   { transform: scale(1); }
+  100% { transform: scale(1.045); }
 }
 
 .ak-hero__img--desktop {
@@ -380,17 +386,36 @@ body.template-index .header-wrapper:has([open]) {
 
 @media screen and (min-width: 750px) {
   .ak-hero__img--mobile { display: none; }
-  .ak-hero__img--desktop { display: block; object-position: center 20%; }
+  .ak-hero__img--desktop { display: block; object-position: center center; }
 }
 
-/* Film grain + flash vignette */
+/* Film grain + flash light leak + vignette */
 .ak-hero__fx {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% 42%, transparent 30%, rgba(0, 0, 0, 0.58) 100%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, transparent 28%, rgba(0, 0, 0, 0.68) 100%);
+    radial-gradient(circle at 84% 18%, rgba(255, 255, 255, 0.22) 0%, transparent 34%),
+    radial-gradient(ellipse at 50% 42%, transparent 32%, rgba(0, 0, 0, 0.62) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.36) 0%, transparent 26%, rgba(0, 0, 0, 0.72) 100%);
   pointer-events: none;
+}
+
+.ak-hero__scroll {
+  position: absolute;
+  bottom: 1.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), transparent);
+  opacity: 0.75;
+  animation: akScrollPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes akScrollPulse {
+  0%, 100% { transform: translateX(-50%) scaleY(0.7); opacity: 0.35; }
+  50%      { transform: translateX(-50%) scaleY(1);   opacity: 0.9; }
 }
 
 .ak-hero__grain {
