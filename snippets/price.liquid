@@ -112,9 +112,16 @@
       {%- endif -%}
     </div>
     {%- if show_badges -%}
-      <span class="badge price__badge-sale color-{{ settings.sale_badge_color_scheme }}">
-        {{ 'products.product.on_sale' | t }}
-      </span>
+      {%- if compare_at_price > price -%}
+        {%- assign ak_discount = compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | round -%}
+        <span class="badge ak-discount-badge price__badge-sale color-{{ settings.sale_badge_color_scheme }}">
+          -{{ ak_discount }}% OFF
+        </span>
+      {%- else -%}
+        <span class="badge price__badge-sale color-{{ settings.sale_badge_color_scheme }}">
+          {{ 'products.product.on_sale' | t }}
+        </span>
+      {%- endif -%}
 
       <span class="badge price__badge-sold-out color-{{ settings.sold_out_badge_color_scheme }}">
         {{ 'products.product.sold_out' | t }}
